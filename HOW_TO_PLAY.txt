@@ -1,0 +1,22 @@
+弈策研习 - 使用说明
+
+电脑直接玩：
+1. 解压 yiqi-study-app.zip。
+2. Windows 用户双击 start-windows.bat。
+3. 如果没有安装 Python，也可以直接双击 play.html。
+
+页面入口：
+- play.html：人机对弈练习
+- index.html：复盘页
+- learn.html：学习中心
+
+手机怎么玩：
+方法一：把整个文件夹上传到 GitHub Pages、Netlify、Vercel 或任意静态网站空间。
+然后用手机浏览器打开网址，即可游玩；在 Chrome / Edge / Safari 中可以添加到桌面。
+
+方法二：把整个文件夹传到手机，用手机浏览器打开 play.html。
+部分手机浏览器会限制本地文件，如果打不开，建议使用方法一。
+
+注意：
+当前版本是教学原型，电脑下棋和胜率使用启发式算法，不是真正 KataGo 引擎。
+后续接入 KataGo 或云端引擎后，推荐点、胜率和变化图可以升级为真实分析。

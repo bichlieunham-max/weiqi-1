@@ -3,12 +3,199 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>弈策研习 - 对弈练习</title>
+    <title>弈策研习 - 围棋战略复盘</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <script>
-      location.href = "https://bichlieunham-max.github.io/weiqi-1/play.html";
-    </script>
-    <p>弈策研习页面正在准备中。</p>
+    <div class="app-shell">
+      <header class="topbar">
+        <section class="game-meta" aria-label="对局信息">
+          <div>
+            <p class="eyebrow">弈策研习</p>
+            <h1>第 73 手复盘</h1>
+          </div>
+          <div class="players">
+            <span>黑：陈明 3D</span>
+            <span>白：AI 教练</span>
+            <span>结果：W+2.5</span>
+          </div>
+        </section>
+        <section class="analysis-meta" aria-label="分析配置">
+          <span>KataGo quick</span>
+          <span>400 visits</span>
+          <span>LLM 讲解：模板演示</span>
+        </section>
+        <nav class="top-actions" aria-label="操作">
+          <a class="nav-link active" href="./index.html">复盘</a>
+          <a class="nav-link" href="./play.html">对弈</a>
+          <a class="nav-link" href="./learn.html">学习</a>
+          <button class="icon-button" title="重新分析" aria-label="重新分析">↻</button>
+          <button class="primary-action">导出报告</button>
+        </nav>
+      </header>
+
+      <main class="workspace">
+        <section class="board-panel" aria-label="棋盘复盘区">
+          <div class="board-stage">
+            <div class="board-wrap">
+              <div id="board" class="go-board" aria-label="围棋棋盘"></div>
+            </div>
+            <aside class="variation-panel" aria-label="候选变化">
+              <div class="panel-title-row">
+                <p class="panel-kicker">Variation</p>
+                <strong id="variationTitle">最佳：F10</strong>
+              </div>
+              <ol id="variationList"></ol>
+            </aside>
+          </div>
+
+          <div class="play-controls" aria-label="播放控制">
+            <button id="prevMove" title="上一手" aria-label="上一手">‹</button>
+            <button id="playToggle" class="play-button">自动播放</button>
+            <button id="nextMove" title="下一手" aria-label="下一手">›</button>
+            <label class="switch">
+              <input id="toggleCandidates" type="checkbox" checked />
+              <span>候选点</span>
+            </label>
+            <label class="switch">
+              <input id="toggleHistory" type="checkbox" checked />
+              <span>历史类比</span>
+            </label>
+            <label class="switch">
+              <input id="toggleCoords" type="checkbox" checked />
+              <span>坐标</span>
+            </label>
+          </div>
+
+          <section class="timeline-shell" aria-label="胜率时间线">
+            <div class="timeline-head">
+              <span>全局时间线</span>
+              <span id="moveCounter">73 / 138</span>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </section>
+        </section>
+
+        <aside class="explain-panel" aria-label="讲解区">
+          <section class="info-card mentor-card">
+            <div class="card-head">
+              <p>学习模式</p>
+              <span id="levelHint">先懂规则，再看好坏</span>
+            </div>
+            <div class="level-tabs" role="tablist" aria-label="学习水平">
+              <button class="active" data-level="beginner">新手</button>
+              <button data-level="intermediate">中级</button>
+              <button data-level="advanced">高级</button>
+            </div>
+            <div id="lessonBox" class="lesson-box"></div>
+          </section>
+
+          <section class="info-card score-card">
+            <div class="card-head">
+              <p>当前手评价</p>
+              <span id="mistakeLevel" class="status-pill">mistake</span>
+            </div>
+            <div class="score-grid">
+              <div>
+                <span>胜率变化</span>
+                <strong id="winrateDelta">-6.8%</strong>
+              </div>
+              <div>
+                <span>建议</span>
+                <strong id="bestMove">F10</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="info-card">
+            <div class="card-head">
+              <p>为什么这手不好</p>
+              <button id="aiExplain" class="text-button">AI 重讲</button>
+            </div>
+            <p id="plainExplain" class="explain-text">
+              这手急着围右边实地，但中腹断点还没处理，白棋可以先冲断再转身抢大场。黑棋看似得了几目，实际丢掉了全局主动权。
+            </p>
+            <ul class="key-list">
+              <li>先补断点，避免被对方借力攻击。</li>
+              <li>F10 能同时照顾中腹厚薄和右边潜力。</li>
+              <li>当前局面先手价值高于局部实地。</li>
+            </ul>
+          </section>
+
+          <section class="info-card">
+            <div class="card-head">
+              <p>改下最佳点会怎样</p>
+              <span class="gain">+5.9%</span>
+            </div>
+            <p class="explain-text">
+              若黑改下 F10，白多半应 G10，黑再 H9 压迫白棋出头。三手之后黑棋中腹变厚，右边空仍有扩张空间。
+            </p>
+          </section>
+
+          <section class="info-card">
+            <div class="card-head">
+              <p>相关知识点</p>
+              <span>Top 3</span>
+            </div>
+            <div class="knowledge-list" id="knowledgeList">
+              <article data-topic="厚薄判断">
+                <strong>厚薄判断</strong>
+                <span>match 0.86</span>
+                <button>去训练</button>
+              </article>
+              <article data-topic="补断点优先">
+                <strong>补断点优先</strong>
+                <span>match 0.81</span>
+                <button>去训练</button>
+              </article>
+              <article data-topic="弃小取大">
+                <strong>弃小取大</strong>
+                <span>match 0.74</span>
+                <button>去训练</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="info-card training-card" id="trainingCard">
+            <div class="card-head">
+              <p>训练课</p>
+              <span id="trainingTag">点击知识点开始</span>
+            </div>
+            <div id="trainingContent" class="training-content">
+              选择上方任一“去训练”，这里会出现对应的规则讲解、棋理目标、军事谋略类比和练习题。
+            </div>
+          </section>
+
+          <section id="historyCard" class="info-card history-card">
+            <div class="card-head">
+              <p>历史策略类比</p>
+              <span>避实击虚</span>
+            </div>
+            <p class="explain-text">
+              此处不宜和白棋在右边小利上硬拼，更像是绕开对方已有准备的正面战场，先占中腹薄弱处。类比只帮助记忆，围棋判断仍以引擎评估和棋理知识为准。
+            </p>
+          </section>
+
+          <section class="info-card">
+            <div class="card-head">
+              <p>免费学习资料</p>
+              <span>参考库</span>
+            </div>
+            <div class="resource-list">
+              <a href="https://www.britgo.org/intro" target="_blank">British Go Association: An Introduction to Go</a>
+              <a href="https://www.britgo.org/intro/intro2.html" target="_blank">BGA: How to Play 与基础规则</a>
+              <a href="https://senseis.xmp.net/" target="_blank">Sensei's Library: 围棋百科</a>
+              <a href="https://gomagic.org/" target="_blank">Go Magic: 免费入门课程与题目</a>
+              <a href="https://goglobals.org/learn-go-for-free" target="_blank">Go Global: 免费围棋课程</a>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+    <script src="./install.js"></script>
   </body>
 </html>

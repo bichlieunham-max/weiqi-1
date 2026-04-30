@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>弈策研习 - 学习中心</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <section class="game-meta" aria-label="学习中心">
+          <div>
+            <p class="eyebrow">Learn</p>
+            <h1>围棋与谋略学习中心</h1>
+          </div>
+          <div class="players">
+            <span>规则</span>
+            <span>棋理</span>
+            <span>兵法类比</span>
+          </div>
+        </section>
+        <section class="analysis-meta" aria-label="学习路径">
+          <span>新手入门</span>
+          <span>知识库</span>
+          <span>参考文献</span>
+        </section>
+        <nav class="top-actions" aria-label="页面导航">
+          <a class="nav-link" href="./index.html">复盘</a>
+          <a class="nav-link" href="./play.html">对弈</a>
+          <a class="nav-link active" href="./learn.html">学习</a>
+        </nav>
+      </header>
+
+      <main class="learn-layout">
+        <section class="info-card">
+          <div class="card-head">
+            <p>新手第一课：围棋怎么赢</p>
+            <span>规则</span>
+          </div>
+          <div class="lesson-box">
+            <h3>胜负核心</h3>
+            <ul>
+              <li>围棋的目标是围住更多地盘，同时保护自己的棋不被吃。</li>
+              <li>棋子落在交叉点，不能移动；黑棋先下，白棋后下。</li>
+              <li>棋子的气被堵完会被提走，活棋要有足够眼位或逃跑空间。</li>
+              <li>终局时比较双方地盘、提子和贴目，数目更多者胜。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="info-card">
+          <div class="card-head">
+            <p>棋理知识库</p>
+            <span>结构化</span>
+          </div>
+          <div class="knowledge-grid">
+            <article>
+              <strong>先手</strong>
+              <p>让对方必须回应的一手。学习目标：判断一手棋是否迫使对方补棋。</p>
+            </article>
+            <article>
+              <strong>厚薄</strong>
+              <p>厚棋稳定且能发挥力量；薄棋有断点、气紧、容易被攻击。</p>
+            </article>
+            <article>
+              <strong>手筋</strong>
+              <p>局部最有效率的技巧，常用于吃子、联络、做活和破眼。</p>
+            </article>
+            <article>
+              <strong>弃子</strong>
+              <p>放弃局部小棋，换取先手、厚势或更大的全局利益。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="info-card history-card">
+          <div class="card-head">
+            <p>兵法与三十六计类比</p>
+            <span>记忆辅助</span>
+          </div>
+          <div class="knowledge-grid">
+            <article>
+              <strong>先为不可胜</strong>
+              <p>对应棋理：先补弱点、保持连接，再攻击对方薄棋。</p>
+            </article>
+            <article>
+              <strong>避实击虚</strong>
+              <p>对应棋理：不碰对方厚处，转向对方薄弱和价值大的地方。</p>
+            </article>
+            <article>
+              <strong>围魏救赵</strong>
+              <p>对应棋理：不正面救孤棋，转而攻击对方弱棋来获得转换。</p>
+            </article>
+            <article>
+              <strong>李代桃僵</strong>
+              <p>对应棋理：弃掉小子，换取外势、先手或大场。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="info-card">
+          <div class="card-head">
+            <p>免费参考资料</p>
+            <span>外部链接</span>
+          </div>
+          <div class="resource-list">
+            <a href="https://www.britgo.org/intro" target="_blank">British Go Association: An Introduction to Go</a>
+            <a href="https://www.britgo.org/howtoplay" target="_blank">British Go Association: How to Play</a>
+            <a href="https://senseis.xmp.net/" target="_blank">Sensei's Library: Go Wiki</a>
+            <a href="https://gomagic.org/" target="_blank">Go Magic: 围棋课程与题目</a>
+            <a href="https://goglobals.org/learn-go-for-free" target="_blank">Go Global: Learn Go for Free</a>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="./install.js"></script>
+  </body>
+</html>

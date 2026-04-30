@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>弈策研习 - 对弈练习</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <section class="game-meta" aria-label="对弈信息">
+          <div>
+            <p class="eyebrow">Play</p>
+            <h1>人机对弈练习</h1>
+          </div>
+          <div class="players">
+            <span>你：黑棋</span>
+            <span>电脑：白棋</span>
+            <span>棋盘：9 路教学</span>
+          </div>
+        </section>
+        <section class="analysis-meta" aria-label="训练配置">
+          <span id="turnLabel">黑棋回合</span>
+          <span id="probLabel">推荐胜率 54%</span>
+          <span>教学 AI</span>
+        </section>
+        <nav class="top-actions" aria-label="页面导航">
+          <a class="nav-link" href="./index.html">复盘</a>
+          <a class="nav-link active" href="./play.html">对弈</a>
+          <a class="nav-link" href="./learn.html">学习</a>
+          <button id="resetGame" class="primary-action">重开</button>
+        </nav>
+      </header>
+
+      <main class="workspace play-workspace">
+        <section class="board-panel" aria-label="对弈棋盘区">
+          <div class="board-stage play-stage">
+            <div class="board-wrap">
+              <div id="playBoard" class="go-board play-board" aria-label="9 路围棋棋盘"></div>
+            </div>
+            <aside class="variation-panel" aria-label="电脑建议">
+              <div class="panel-title-row">
+                <p class="panel-kicker">Coach</p>
+                <strong>推荐落点</strong>
+              </div>
+              <div id="suggestionList" class="suggestion-list"></div>
+            </aside>
+          </div>
+
+          <div class="play-controls" aria-label="对弈控制">
+            <button id="undoMove" class="play-button">悔棋</button>
+            <button id="passMove" class="play-button">停一手</button>
+            <button id="showHint" class="play-button">显示提示</button>
+            <label class="switch">
+              <input id="autoCoach" type="checkbox" checked />
+              <span>自动讲解</span>
+            </label>
+            <label class="switch">
+              <input id="showPlayCandidates" type="checkbox" checked />
+              <span>推荐点</span>
+            </label>
+            <label class="switch">
+              <input id="showCoords" type="checkbox" checked />
+              <span>坐标</span>
+            </label>
+          </div>
+
+          <section class="timeline-shell" aria-label="对局日志">
+            <div class="timeline-head">
+              <span>对局过程</span>
+              <span id="moveCount">0 手</span>
+            </div>
+            <div id="gameLog" class="game-log"></div>
+          </section>
+        </section>
+
+        <aside class="explain-panel" aria-label="教练讲解">
+          <section class="info-card mentor-card">
+            <div class="card-head">
+              <p>下哪里更容易赢</p>
+              <span id="coachWinrate" class="gain">54%</span>
+            </div>
+            <p id="coachText" class="explain-text">
+              先占角，再守边，最后经营中央。点击棋盘上的推荐数字点，系统会告诉你为什么这一手更稳。
+            </p>
+          </section>
+
+          <section class="info-card warning-card">
+            <div class="card-head">
+              <p>吃子预警</p>
+              <span id="warningBadge">安全</span>
+            </div>
+            <div id="captureWarning" class="capture-warning">
+              当前没有只剩一口气的棋。继续观察对方是否贴近、断开或包围你的棋。
+            </div>
+          </section>
+
+          <section class="info-card">
+            <div class="card-head">
+              <p>规则提示</p>
+              <span>新手友好</span>
+            </div>
+            <div class="lesson-box">
+              <h3>怎么赢</h3>
+              <ul>
+                <li>黑白轮流下，棋子放在交叉点。</li>
+                <li>围住更多地盘，并尽量让自己的棋活着。</li>
+                <li>没有气的棋会被提掉；气是上下左右相邻的空点。</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="info-card history-card">
+            <div class="card-head">
+              <p>谋略类比</p>
+              <span id="strategyTitle">先为不可胜</span>
+            </div>
+            <p id="strategyText" class="explain-text">
+              《孙子兵法》说先让自己不容易失败，再等待对方出现漏洞。围棋里就是先把自己的棋走稳，再攻击对方薄弱处。
+            </p>
+          </section>
+
+          <section class="info-card">
+            <div class="card-head">
+              <p>局面估计</p>
+              <span>原型算法</span>
+            </div>
+            <div class="score-grid">
+              <div>
+                <span>黑棋影响力</span>
+                <strong id="blackScore">0</strong>
+              </div>
+              <div>
+                <span>白棋影响力</span>
+                <strong id="whiteScore">0</strong>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./play.js"></script>
+    <script src="./install.js"></script>
+  </body>
+</html>

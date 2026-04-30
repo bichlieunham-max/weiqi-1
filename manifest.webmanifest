@@ -1,0 +1,19 @@
+{
+  "name": "弈策研习",
+  "short_name": "弈策",
+  "description": "围棋对弈、复盘、知识训练与谋略讲解原型。",
+  "start_url": "./play.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#1f7a64",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
